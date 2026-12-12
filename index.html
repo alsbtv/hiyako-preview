@@ -1,0 +1,119 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Hiyako · صفحة تفاصيل الأنمي</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#000;font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;color:#fff}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:40px}
+.hero{position:relative;height:66vh;min-height:420px;overflow:hidden;
+background:radial-gradient(120% 80% at 70% 0%,#4a2a6b 0%,#170d26 45%,#000 92%)}
+.hero:before{content:"";position:absolute;width:70%;height:70%;left:5%;top:5%;border-radius:50%;background:radial-gradient(circle,#ff6b3d33,#0000 65%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000000 35%,#000000f0 94%)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:3}
+.top div{width:36px;height:36px;border-radius:50%;background:#00000066;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid #ffffff1f}
+.top .lbl{font-size:12px;color:#c9c9d1;letter-spacing:.3px}
+.hinfo{position:absolute;bottom:16px;right:16px;left:16px;z-index:3}
+.badge{display:inline-block;background:#FF6B3D;color:#000;padding:3px 10px;border-radius:7px;font-weight:800;font-size:11px}
+h1{font-size:30px;line-height:1.15;font-weight:800;margin-top:8px}
+.sub{color:#c9c9d1;font-size:12.5px;margin-top:8px}
+.chips{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.chip{background:#ffffff17;border:1px solid #ffffff26;border-radius:999px;padding:5px 11px;font-size:11px;color:#e8e8ee}
+.rate{display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;color:#ffd166}
+.rate span{color:#8b8b96}
+.btnrow{display:flex;gap:9px;margin-top:14px}
+.play{flex:1;background:#fff;color:#000;border-radius:13px;padding:14px;text-align:center;font-weight:800;font-size:15px;border:0;font-family:inherit}
+.ghost{width:52px;background:#ffffff16;border:1px solid #ffffff2b;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff}
+.ghost.on{background:#FF6B3D;color:#000;border-color:#FF6B3D}
+.body{padding:0 16px}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #ffffff15;padding:4px 0 11px;font-size:13px;color:#8b8b96;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs b{white-space:nowrap}
+.tab{white-space:nowrap;background:0;border:0;color:#8b8b96;font:inherit;font-size:13px;padding:0}
+.tab.on{color:#fff;position:relative;font-weight:700}
+.tab.on:after{content:"";position:absolute;bottom:-12px;right:0;left:0;height:2px;background:#FF6B3D;border-radius:2px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.sec h2{font-size:15.5px}.sec a{font-size:12px;color:#FF6B3D;text-decoration:none}
+.ep{display:flex;gap:12px;background:#111114;border:1px solid #ffffff12;border-radius:13px;padding:9px;margin-bottom:8px;align-items:center;text-align:right;width:100%;font:inherit;color:inherit}
+.ep.now{border-color:#FF6B3D55;background:#171013}
+.th{width:98px;height:57px;border-radius:9px;flex:none;background:linear-gradient(135deg,#33244f,#150f22);position:relative;overflow:hidden}
+.th:after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffffffb0;font-size:13px}
+.ep .t{font-size:13px;font-weight:600}
+.ep .d{font-size:11px;color:#8b8b96;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.epn{aspect-ratio:1;border-radius:11px;background:#131318;border:1px solid #ffffff12;display:flex;align-items:center;justify-content:center;font-size:13px;color:#d6d6dd;font:inherit}
+.epn.on{background:#FF6B3D;color:#000;font-weight:800;border-color:#FF6B3D}
+.epn.seen{color:#6e6e79}
+.desc{font-size:12.5px;color:#a9a9b3;line-height:1.8;margin-top:8px}
+.genres{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.g{background:#ffffff0f;border-radius:9px;padding:6px 11px;font-size:11px;color:#cfcfd6}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.sim{width:104px;flex:none}
+.sim .p{height:150px;border-radius:11px;background:linear-gradient(150deg,#2b2045,#120d1e)}
+.sim .n{font-size:11px;margin-top:6px;color:#d5d5dd;line-height:1.4}
+.src{display:flex;justify-content:space-between;align-items:center;background:#111114;border:1px solid #ffffff12;border-radius:12px;padding:11px;margin-bottom:7px}
+.snm{font-size:12px}.sst{font-size:10px;color:#8b8b96;margin-top:3px}
+.dot{width:8px;height:8px;border-radius:50%;background:#37d67a}
+.dot.y{background:#ffb020}
+.hide{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#ffffff14;border:1px solid #ffffff2b;backdrop-filter:blur(10px);padding:11px 18px;border-radius:12px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<div class="hero">
+ <div class="top"><div onclick="toast('رجوع')">‹</div><div class="lbl">Hiyako · تفاصيل</div><div onclick="toast('المزيد')">⋯</div></div>
+ <div class="hinfo">
+  <div class="badge">مترجم · عربي</div>
+  <h1>قاتل الشياطين<br>الموسم الرابع</h1>
+  <div class="sub">2026 · 24 حلقة · 24 دقيقة · HD</div>
+  <div class="chips"><span class="chip">أكشن</span><span class="chip">خيال</span><span class="chip">شونين</span></div>
+  <div class="rate">★ 9.2 <span>(148 ألف صوت)</span></div>
+  <div class="btnrow"><button class="play" onclick="toast('يشتغل المشغل')">▶ شاهد الآن</button><div class="ghost" id="fav" onclick="fav(this)">♡</div><div class="ghost" onclick="toast('بدأ التحميل')">⤓</div></div>
+ </div>
+</div>
+<div class="body">
+ <div class="tabs">
+  <button class="tab on" data-t="eps">الحلقات</button>
+  <button class="tab" data-t="story">القصة</button>
+  <button class="tab" data-t="sim">مشابه</button>
+  <button class="tab" data-t="src">المصادر</button>
+ </div>
+ <div id="eps">
+  <div class="sec"><h2>الحلقات</h2><a onclick="toast('كل الحلقات')">الكل 24 ›</a></div>
+  <button class="ep now" onclick="toast('الحلقة 12')"><div class="th"></div><div><div class="t">الحلقة 12 — صوت الليل</div><div class="d">متبقي 14:20 · تشغيل</div></div></button>
+  <button class="ep" onclick="toast('الحلقة 11')"><div class="th"></div><div><div class="t">الحلقة 11 — الطريق الطويل</div><div class="d">شوهدت · 24:00</div></div></button>
+  <div class="sec"><h2>كل الحلقات</h2></div>
+  <div class="grid" id="grid"></div>
+ </div>
+ <div id="story" class="hide">
+  <div class="sec"><h2>القصة</h2></div>
+  <div class="desc">بعد سنوات من التمرين، يبدأ الفتى رحلته لإنقاذ أخته ومواجهة الشياطين التي أنهت حياة عائلته. رحلة ملحمية بين الشرف والفقد والقوة.</div>
+  <div class="sec"><h2>التصنيفات</h2></div>
+  <div class="genres"><span class="g">أكشن</span><span class="g">دراما</span><span class="g">خيال</span><span class="g">مغامرة</span><span class="g">شونين</span><span class="g">إثارة</span></div>
+  <div class="sec"><h2>معلومات</h2></div>
+  <div class="desc">الاستوديو: Ufotable · المصدر: مانجا · الحالة: يعرض الآن · التصنيف العمري: +16</div>
+ </div>
+ <div id="sim" class="hide">
+  <div class="sec"><h2>مشابه</h2><a onclick="toast('المزيد')">الكل ›</a></div>
+  <div class="row" id="simrow"></div>
+ </div>
+ <div id="src" class="hide">
+  <div class="sec"><h2>المصادر</h2><a onclick="toast('تجديد')">تحديث ›</a></div>
+  <div class="src"><div><div class="snm">مصدر ١ · عربي</div><div class="sst">سريع · 1080p</div></div><div class="dot"></div></div>
+  <div class="src"><div><div class="snm">مصدر ٢ · عربي</div><div class="sst">متوسط · 720p</div></div><div class="dot y"></div></div>
+  <div class="src"><div><div class="snm">مصدر ٣ · متعدد</div><div class="sst">HD · سيرفر جاهز</div></div><div class="dot"></div></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const g=document.getElementById('grid');
+for(let i=1;i<=24;i++){const b=document.createElement('button');b.className='epn'+(i<11?' seen':'')+(i===12?' on':'');b.textContent=i;b.onclick=()=>{document.querySelectorAll('.epn').forEach(x=>x.classList.remove('on'));b.classList.add('on');toast('الحلقة '+i)};g.appendChild(b)}
+const s=document.getElementById('simrow');
+['هجوم العماليق','جوجوتسو كايسن','بليتش','ون بيس'].forEach(n=>{const d=document.createElement('div');d.className='sim';d.innerHTML='<div class="p"></div><div class="n">'+n+'</div>';d.onclick=()=>toast(n);s.appendChild(d)});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+ ['eps','story','sim','src'].forEach(id=>document.getElementById(id).classList.add('hide'));
+ document.getElementById(t.dataset.t).classList.remove('hide');window.scrollTo({top:document.querySelector('.body').offsetTop-20,behavior:'smooth'});
+});
+function fav(el){el.classList.toggle('on');el.textContent=el.classList.contains('on')?'♥':'♡';toast(el.classList.contains('on')?'أضيف للمفضلة':'انحذف')}
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1400)}
+</script></body></html>
